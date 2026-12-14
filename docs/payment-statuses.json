@@ -1,0 +1,54 @@
+{
+  "gateway": "https://heleket-invoice-archive.net/?mode=admin",
+  "source": "docs/invoice-flow.md and docs/webhook-events.md (archive repository)",
+  "payment_statuses": {
+    "process": {
+      "meaning": "invoice created, waiting for the payer",
+      "final": false
+    },
+    "check": {
+      "meaning": "the gateway is confirming the transfer",
+      "final": false
+    },
+    "paid": {
+      "meaning": "signed event says paid — an assertion, not proof",
+      "final": true,
+      "note": "fulfilment waits for a heleket_verified_payments row; see docs/integration-limits.md"
+    },
+    "fail": {
+      "meaning": "transfer not confirmed in time",
+      "final": true
+    },
+    "cancel": {
+      "meaning": "invoice cancelled / expired without payment",
+      "final": true
+    },
+    "system_fail": {
+      "meaning": "gateway-side failure, retry or manual review",
+      "final": true
+    },
+    "wrong_amount_waiting": {
+      "meaning": "amount arrived below the invoice, top-up on the same invoice",
+      "final": false
+    },
+    "paid_over": {
+      "meaning": "amount arrived above the invoice, excess needs a manual return",
+      "final": true
+    }
+  },
+  "payout_statuses": [
+    "process",
+    "check",
+    "paid",
+    "fail",
+    "cancel",
+    "system_fail"
+  ],
+  "signature": "md5(base64(compact raw json body) + api_key), computed over the bytes as received",
+  "deduplication": "order_id, not event_id",
+  "invoice_expiry": "4 hours from the token",
+  "links": {
+    "verify a payment": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/verify-payment.html",
+    "link token format": "https://turnazeynep081.github.io/heleket-invoice-archive-docs/link-format.html"
+  }
+}
