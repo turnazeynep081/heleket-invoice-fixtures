@@ -1,0 +1,21 @@
+{
+ "order_reference": "ORD-SIM-06",
+ "amount_usdt": "40.00",
+ "dataset_case": "S06",
+ "answers": {
+  "C1": "no_data",
+  "C2": "no_data",
+  "C3": "yes",
+  "C4": "no",
+  "C5": "no_data",
+  "C6": "no",
+  "C7": "yes"
+ },
+ "score": {
+  "confirmed": 3,
+  "no_data": 3,
+  "failed": 1,
+  "total": 7
+ },
+ "note": "Synthetic example. C1/C2/C5 are no_data because no live payload was observed for this order; the local stand proves the client never checks them."
+}

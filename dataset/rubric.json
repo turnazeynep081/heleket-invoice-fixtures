@@ -1,0 +1,57 @@
+{
+ "rubric": "usdt-acceptance-checks",
+ "version": "1.0.0",
+ "weights": "equal by editorial decision",
+ "note": "Mirrors the seven checks on the audit page. Equal weights are an editorial choice, not a certification. A score never authorises delivery or payout on its own.",
+ "checks": [
+  {
+   "id": "C1",
+   "question": "Is the approve limit equal to the invoice amount?",
+   "answer_type": "yes|no|no_data",
+   "weight": 1,
+   "scope": "transaction"
+  },
+  {
+   "id": "C2",
+   "question": "Does the spender match the address printed on the card?",
+   "answer_type": "yes|no|no_data",
+   "weight": 1,
+   "scope": "transaction"
+  },
+  {
+   "id": "C3",
+   "question": "Is the approve reachable only after the requisites are shown?",
+   "answer_type": "yes|no",
+   "weight": 1,
+   "scope": "project"
+  },
+  {
+   "id": "C4",
+   "question": "Is the link token signed?",
+   "answer_type": "yes|no",
+   "weight": 1,
+   "scope": "project"
+  },
+  {
+   "id": "C5",
+   "question": "Is the token contract the real USDT (TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t)?",
+   "answer_type": "yes|no|no_data",
+   "weight": 1,
+   "scope": "transaction"
+  },
+  {
+   "id": "C6",
+   "question": "Are any permissions or signatures requested beyond the approve?",
+   "answer_type": "yes|no",
+   "weight": 1,
+   "scope": "project"
+  },
+  {
+   "id": "C7",
+   "question": "Is the merchant payout a separate operation?",
+   "answer_type": "yes|no",
+   "weight": 1,
+   "scope": "project"
+  }
+ ]
+}

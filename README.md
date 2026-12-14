@@ -30,6 +30,7 @@ this repository carries the parts that make sense on their own.
 | `examples/reconcile-payouts.py` | ledger vs payouts, prints mismatches, exits non-zero |
 | `examples/handler.ts` | idempotent handler sketch: claim, process, done, resume |
 | `docs/schema.sql` | worker schema with attempts and last_error, for crash tests |
+| `dataset/` | machine-readable lifecycle: 12 cases, schema, acceptance rubric |
 | `tests/` | 17 stdlib tests: replay determinism, guards, schema contract |
 
 ## Run it
